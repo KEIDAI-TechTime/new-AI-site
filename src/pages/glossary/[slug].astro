@@ -17,7 +17,7 @@ const svc = t.service ? serviceBySlug(t.service) : null;
 const band = svc
   ? { kick: 'SAP の導入で、この言葉が出てくる工程', href: `/services/${svc.slug}`, name: svc.name, line: `AIがすること：${does[svc.slug][0]}`, go: `${svc.name}のサービスを見る` }
   : { kick: 'AIチームが担当する工程', href: '/services', name: '7つの工程', line: '要件定義から運用保守まで、工程ごとにAIがすることを並べています', go: 'サービスの一覧を見る' };
-const title = `${t.word}とは：意味と、生成AIで変わること | TechTime`;
+const title = `${t.title ?? `${t.word}とは：意味と、生成AIで変わること`} | TechTime`;
 const ld = [
   { '@type': 'DefinedTerm', '@id': `${url}#term`, name: t.word, description: t.def, url, inDefinedTermSet: `${SITE}/glossary#set` },
 ];
@@ -25,7 +25,7 @@ const ld = [
 
 <PageLayout
   title={title}
-  description={t.def}
+  description={t.desc ?? t.def}
   crumbs={[{ name: '用語集', href: '/glossary' }, { name: t.word }]}
   tag={t.group}
   h1={[`${t.word}とは`]}
@@ -43,6 +43,25 @@ const ld = [
       <div class="pg-grp rv">
         <h2>くわしく</h2>
         <div class="pg-prose">{t.body.map((b) => <p>{b}</p>)}</div>
+      </div>
+    </section>
+  )}
+
+  {(t.more ?? []).map((m) => (
+    <section class="sec" data-st={m.h}>
+      <div class="pg-grp rv">
+        <h2>{m.h}</h2>
+        <div class="pg-prose">
+          <ul class="tm-list">{m.items.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  ))}
+  {t.tool && (
+    <section class="sec" data-st="ひな形">
+      <div class="pg-grp rv">
+        <h2>使えるひな形</h2>
+        <div class="pg-prose"><p><a href={t.tool.href} download>{t.tool.name}をダウンロードする</a>（入力なしでダウンロードできます）。ほかのひな形は<a href="/resources">資料とひな形</a>にまとめています。</p></div>
       </div>
     </section>
   )}
@@ -100,4 +119,6 @@ const ld = [
   .tm-svc em i::before { content: ''; position: absolute; left: 6px; top: 7.5px; width: 6px; height: 6px; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: rotate(45deg); }
   .tm-svc:hover { background: var(--ink); color: #fff; }
   .tm-svc:hover small { color: rgba(255, 255, 255, 0.7); }
+  .tm-list { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+  .tm-list li { line-height: 1.8; }
 </style>

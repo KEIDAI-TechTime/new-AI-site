@@ -1,7 +1,7 @@
 ---
 import NextLayout from '@/layouts/NextLayout.astro';
 import { posts } from '@/data/posts';
-import { serviceByCat, serviceBySlug } from '@/data/services';
+import { serviceByCat, serviceBySlug, does } from '@/data/services';
 
 interface Props {
   slug: string;
@@ -65,6 +65,10 @@ const ld = [
       <slot />
     </div>
 
+    {svc
+      ? <a class="tm-svc" href={`/services/${svc.slug}`}><small>この記事の工程のサービス</small><b>{svc.title.replace(' | TechTime', '')}</b><span>AIがすること：{does[svc.slug][0]}</span><em>{svc.name}のサービスを見る<i></i></em></a>
+      : <a class="tm-svc" href="/services"><small>AIチームが担当する工程</small><b>SAP の導入と運用保守の支援（生成AI）</b><span>要件定義から運用保守まで、工程ごとにAIがすることを並べています</span><em>サービスの一覧を見る<i></i></em></a>}
+
     <aside class="pcta" data-st="アセスメント">
       <p class="kick">貴社のプロジェクトの状況を、資料から確認します</p>
       <h2>貴社の資料を読み、どこに効くかを報告書にします。</h2>
@@ -97,6 +101,17 @@ const ld = [
 </NextLayout>
 
 <style is:global>
+  /* 本文のすぐ後の、同じ工程のサービスへ進む帯（用語のページの帯と同じ形） */
+  .post .tm-svc { display: grid; gap: 4px; max-width: 760px; margin: 48px auto 0; padding: 18px 22px 18px 24px; border-radius: var(--r); background: var(--card); border-left: 6px solid var(--key); color: var(--ink); text-decoration: none; transition: background 0.25s, color 0.25s; }
+  .post .tm-svc small { font-size: 12.5px; font-weight: 700; color: var(--mute); }
+  .post .tm-svc b { font-size: 20px; line-height: 1.4; }
+  .post .tm-svc span { font-size: 14.5px; line-height: 1.7; }
+  .post .tm-svc em { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-style: normal; font-weight: 700; font-size: 14.5px; }
+  .post .tm-svc em i { position: relative; width: 22px; height: 22px; border-radius: 50%; background: var(--key); }
+  .post .tm-svc em i::before { content: ''; position: absolute; left: 6px; top: 7.5px; width: 6px; height: 6px; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: rotate(45deg); }
+  .post .tm-svc:hover { background: var(--ink); color: #fff; }
+  .post .tm-svc:hover small { color: rgba(255, 255, 255, 0.7); }
+
   /* 記事。本文は背景の上に置き、図・表・囲みは白い面にする */
   .post { --acc: #a36d00; --soft: #e4e7e5; --gry: #8a8f94; max-width: 760px; margin: 0 auto; padding-top: clamp(28px, 4.4vw, 60px); }
   .post *::before, .post *::after { box-sizing: border-box; }

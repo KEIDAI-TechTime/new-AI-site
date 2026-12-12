@@ -126,6 +126,8 @@ const after = [
             <small class="ct-count"><i id="count">0</i> / 500</small>
           </label>
 
+          <div class="ct-hp" aria-hidden="true"><label>空欄のままにしてください<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+
           <p class="ct-err" id="err" role="alert"></p>
 
           <div class="ct-send">
@@ -204,6 +206,7 @@ const after = [
   .ct-slip.is-done .ct-stamp { opacity: 1; transform: rotate(-10deg) scale(1); transition: opacity 0.12s 0.2s, transform 0.4s 0.2s cubic-bezier(0.3, 1.7, 0.5, 1); }
   .ct-slip form { display: grid; gap: 24px; padding: clamp(18px, 2.4vw, 30px) clamp(18px, 2.6vw, 36px) clamp(22px, 2.8vw, 38px); }
   .ct-slip.is-done form { display: none; }
+  .ct-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .ct-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(14px, 1.6vw, 24px); }
   .ct-f { position: relative; display: block; min-width: 0; border: 0; }
   .ct-f > span, .ct-f > legend { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13.5px; font-weight: 700; }
@@ -262,6 +265,8 @@ const after = [
   const sendLabel = document.querySelector<HTMLElement>('#sendLabel')!;
   const count = document.querySelector<HTMLElement>('#count')!;
   const msg = form.elements.namedItem('message') as HTMLTextAreaElement;
+  /* 迷惑送信を弾くため、ページを開いてから送るまでの秒数を送る（人が書いて送るには数十秒かかる） */
+  const opened = Date.now();
 
   /* 票の番号（その日の日付と時刻から作る表示用の番号） */
   const d = new Date();
@@ -325,6 +330,8 @@ const after = [
       topic: document.documentElement.classList.contains('is-asm') ? 'assessment' : 'general',
       timeline: val('timeline'),
       message: val('message'),
+      website: val('website'),
+      elapsed: Date.now() - opened,
     };
     send.classList.add('busy');
     sendLabel.textContent = '送信しています';
@@ -333,6 +340,7 @@ const after = [
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.success) throw new Error('failed');
       slip.classList.add('is-done');
+      if (data.held) return;
       /* 相談の送信を、アナリティクスの「見込み客の獲得」として記録する。個人を特定する情報は送らない */
       (window as any).gtag?.('event', 'generate_lead', {
         form_name: 'contact',

@@ -44,6 +44,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const topic = b.topic === 'assessment' ? 'assessment' : 'general';
     const message = cut(b.message, 2000);
 
+    /* 迷惑送信：見えない入力欄に何か入っている、または開いてから5秒未満で送られたものは、
+       通知のメールを送らずに成功の形で返す（送った側に弾いたことを知らせない） */
+    const elapsed = Number(b.elapsed);
+    if (cut(b.website, 200) !== '' || !Number.isFinite(elapsed) || elapsed < 5000) {
+      console.log('contact: held', { website: cut(b.website, 40) !== '', elapsed });
+      return res.status(200).json({ success: true, held: true });
+    }
+
     if (!company || !name || !email || !situation || !timeline || !message) {
       return res.status(400).json({ error: '必須項目が入力されていません' });
     }

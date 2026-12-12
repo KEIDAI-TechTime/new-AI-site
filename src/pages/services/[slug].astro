@@ -48,7 +48,7 @@ const i = services.findIndex((x) => x.slug === s.slug);
   <section class="hero" data-st={s.name}>
     <div class="hero__top">
       <div>
-        <p class="kick"><a href="/services">工程</a>／{s.name}</p>
+        <p class="kick"><a href="/services">工程</a>／{s.title.replace(' | TechTime', '')}</p>
         <h1>{c.h1[0]}<br />{c.h1[1]}</h1>
       </div>
       <div class="hero__side">
