@@ -1,16 +1,7 @@
 ---
 /* 工程の一覧 */
 import NextLayout from '../../layouts/NextLayout.astro';
-import { services } from '../../data/services';
-const does: Record<string, [string, string, string]> = {
-  requirements: ['会議の記録から決定と宿題を取り出し、番号を付けて一覧に載せる', '番号の付いた決定の一覧', '一つの決定を、会議から保守まで追う'],
-  design: ['設計書の初版を作り、全件を同じ観点で点検する', '設計書と、点検の記録', '214本の設計書を読み、指摘だけを渡す'],
-  development: ['設計書から、プログラムと単体テストの初版を作る', 'プログラムと、元の設計との対応', '設計書の一行と、プログラムの一行を結ぶ'],
-  test: ['テストケースを作り、検証環境で実施して証跡を残す', 'ケース・結果・証跡', 'NG に、原因の仮説を付けて渡す'],
-  migration: ['移行データを全件で突き合わせ、合わない件を理由ごとに分ける', '対応表と、照合の結果', '360件を照合し、合わない件だけを分ける'],
-  operations: ['導入時の記録から、経緯と影響範囲を調べる', '問い合わせと対応の記録', '問い合わせから、決定までさかのぼる'],
-  'project-management': ['記録から課題とリスクを取り出し、完了の見込みを毎朝出す', '課題の一覧と、見込みの推移', '毎朝の見込みを、幅で並べる'],
-};
+import { services, does } from '../../data/services';
 const SITE = 'https://techtime-jp.com';
 const title = 'サービス：SAP の導入と運用保守に、生成AIのチームを組み込む | TechTime';
 const description =

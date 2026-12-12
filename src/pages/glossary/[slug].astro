@@ -2,7 +2,7 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import { terms, termBySlug } from '@/data/glossary';
 import { posts } from '@/data/posts';
-import { serviceBySlug } from '@/data/services';
+import { serviceBySlug, does } from '@/data/services';
 
 export function getStaticPaths() {
   return terms.map((t) => ({ params: { slug: t.slug }, props: { t } }));
@@ -13,6 +13,10 @@ const url = `${SITE}/glossary/${t.slug}`;
 const rel = (t.posts ?? []).map((x) => posts.find((p) => p.slug === x)!).filter(Boolean);
 const see = (t.see ?? []).map(termBySlug).filter(Boolean);
 const svc = t.service ? serviceBySlug(t.service) : null;
+/* 検索で来た人を、この言葉が出てくる工程のサービスのページへ送る帯 */
+const band = svc
+  ? { kick: 'SAP の導入で、この言葉が出てくる工程', href: `/services/${svc.slug}`, name: svc.name, line: `AIがすること：${does[svc.slug][0]}`, go: `${svc.name}のサービスを見る` }
+  : { kick: 'AIチームが担当する工程', href: '/services', name: '7つの工程', line: '要件定義から運用保守まで、工程ごとにAIがすることを並べています', go: 'サービスの一覧を見る' };
 const title = `${t.word}とは：意味と、生成AIで変わること | TechTime`;
 const ld = [
   { '@type': 'DefinedTerm', '@id': `${url}#term`, name: t.word, description: t.def, url, inDefinedTermSet: `${SITE}/glossary#set` },
@@ -28,6 +32,12 @@ const ld = [
   lead={t.def}
   ld={ld}
 >
+  <a slot="act" class="tm-svc" href={band.href}>
+    <small>{band.kick}</small>
+    <b>{band.name}</b>
+    <span>{band.line}</span>
+    <em>{band.go}<i></i></em>
+  </a>
   {t.body.length > 0 && (
     <section class="sec pg-near" data-st="くわしく">
       <div class="pg-grp rv">
@@ -79,3 +89,15 @@ const ld = [
     </div>
   </section>
 </PageLayout>
+
+<style>
+  .tm-svc { display: grid; gap: 4px; margin-top: 22px; padding: 16px 20px 16px 22px; border-radius: var(--r); background: var(--card); border-left: 6px solid var(--key); color: var(--ink); text-decoration: none; transition: background 0.25s, color 0.25s; }
+  .tm-svc small { font-size: 12.5px; font-weight: 700; color: var(--mute); }
+  .tm-svc b { font-size: 20px; line-height: 1.4; }
+  .tm-svc span { font-size: 14.5px; line-height: 1.7; }
+  .tm-svc em { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-style: normal; font-weight: 700; font-size: 14.5px; }
+  .tm-svc em i { position: relative; width: 22px; height: 22px; border-radius: 50%; background: var(--key); }
+  .tm-svc em i::before { content: ''; position: absolute; left: 6px; top: 7.5px; width: 6px; height: 6px; border-top: 2px solid var(--ink); border-right: 2px solid var(--ink); transform: rotate(45deg); }
+  .tm-svc:hover { background: var(--ink); color: #fff; }
+  .tm-svc:hover small { color: rgba(255, 255, 255, 0.7); }
+</style>
