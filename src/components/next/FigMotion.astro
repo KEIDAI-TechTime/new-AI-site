@@ -163,7 +163,6 @@ const chain = [
         if (s === caps.length - 1) { for (let k = 0; k < caps.length; k++) el.classList.remove('k' + k); timer = setTimeout(() => { set(0); timer = setTimeout(next, DUR[0]); }, 500); return; }
         set(s + 1); timer = setTimeout(next, DUR[s]);
       };
-      if (still) { set(caps.length - 1); return; }
       new IntersectionObserver((e) => { if (e[0].isIntersecting && !started) { started = true; set(0); timer = setTimeout(next, DUR[0]); } }, { threshold: 0.25 }).observe(el);
     });
   })();
@@ -363,5 +362,5 @@ const chain = [
     .op__c li::before, .op__c li:first-child::before { left: 30px; top: -18px; width: 4px; height: 18px; margin: 0; transform: scaleY(0); transform-origin: top; }
     .op__a em { position: static; display: inline-block; margin-top: 8px; }
   }
-  @media (prefers-reduced-motion: reduce) { .mo *, .mo *::before { transition: none !important; animation: none !important; } }
+
 </style>

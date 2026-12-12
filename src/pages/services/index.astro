@@ -11,11 +11,27 @@ const does: Record<string, [string, string, string]> = {
   operations: ['導入時の記録から、経緯と影響範囲を調べる', '問い合わせと対応の記録', '問い合わせから、決定までさかのぼる'],
   'project-management': ['記録から課題とリスクを取り出し、完了の見込みを毎朝出す', '課題の一覧と、見込みの推移', '毎朝の見込みを、幅で並べる'],
 };
-const title = '工程ごとに、AIチームがすること | TechTime';
-const description = 'SAP 導入の要件定義・設計・開発・テスト・移行・運用保守・プロジェクト管理。どの工程にも、担当するAIチームがいます。工程ごとに、AIチームがすることと、プロジェクトに残るものを並べました。';
+const SITE = 'https://techtime-jp.com';
+const title = 'サービス：SAP の導入と運用保守に、生成AIのチームを組み込む | TechTime';
+const description =
+  'TechTime のサービスの一覧です。SAP の導入と運用保守の工程ごとに、生成AIのチームを組み込みます。要件定義・設計・開発・テスト・移行・運用保守・プロジェクト管理の7つのページで、AIが行うことと人が決めることを説明します。';
+const ld = [
+  {
+    '@type': 'ItemList',
+    name: 'TechTime のサービス',
+    itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE}/services/${s.slug}` })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'サービス', item: `${SITE}/services` },
+    ],
+  },
+];
 ---
 
-<NextLayout title={title} description={description} cur="kotei">
+<NextLayout title={title} description={description} cur="kotei" ld={ld}>
   <section class="hero" data-st="工程">
     <div class="hero__top">
       <div>

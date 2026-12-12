@@ -139,7 +139,6 @@ const description = 'SAP の導入と保守に、AIチームを組み込みま�
     ais.forEach((g, k) => put(g, pos[k]));
     const visit = (i) => { const g = sts[i]; g.classList.add('ok'); g.classList.remove('hit'); void g.getBBox(); g.classList.add('hit'); };
     pos.forEach(visit);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { sts.forEach((_, i) => visit(i)); return; }
     document.getElementById('reel').classList.add('live');
     // 点検した件数は、止まらずに増えていく
     setInterval(() => { n += 3; out.textContent = n.toLocaleString('ja-JP'); }, 90);
@@ -240,5 +239,5 @@ const description = 'SAP の導入と保守に、AIチームを組み込みま�
   .go__l a:hover { background: var(--ink); color: #fff; }
   .go .more { margin-top: 6px; }
   @media (max-width: 900px) { .go, .go--2 { grid-template-columns: 1fr !important; } .tp__h .more { margin-left: 0; } .smp { grid-template-columns: 1fr; } .smp__pg { margin: 0 auto 6px; } .smp h2 br { display: none; } .btn--big { font-size: 16px; } }
-  @media (prefers-reduced-motion: reduce) { .pg { animation: none; transform: rotate(var(--a)); } }
+
 </style>

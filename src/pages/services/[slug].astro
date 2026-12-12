@@ -26,6 +26,14 @@ const ld = [
     url,
   },
   {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'サービス', item: `${SITE}/services` },
+      { '@type': 'ListItem', position: 3, name: s.name, item: url },
+    ],
+  },
+  {
     '@type': 'FAQPage',
     mainEntity: s.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
